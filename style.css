@@ -1,0 +1,335 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS E PALETA DE CORES (Azul e Branco Suíço)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --azul-escuro: #1e3c72;
+    --azul-principal: #2a5298;
+    --azul-claro: #eef2f7;
+    --azul-suave: #b0c4de;
+    --branco-puro: #ffffff;
+    --branco-gelo: #f4f7f6;
+    --texto-escuro: #2c3e50;
+    --sombra: rgba(0, 0, 0, 0.08);
+}
+
+body {
+    background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.85) 0%, transparent 25%),
+        radial-gradient(circle at 85% 10%, rgba(130, 190, 255, 0.45) 0%, transparent 28%),
+        radial-gradient(circle at 20% 85%, rgba(255, 255, 255, 0.35) 0%, transparent 22%),
+        linear-gradient(135deg, #071a3a 0%, #123c6a 35%, #3d7ac4 70%, #dbeafe 100%);
+    color: var(--texto-escuro);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    padding: 40px 20px;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(70px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+body::before {
+    width: 280px;
+    height: 280px;
+    background: rgba(255, 255, 255, 0.22);
+    top: -60px;
+    left: -40px;
+}
+
+body::after {
+    width: 320px;
+    height: 320px;
+    background: rgba(67, 142, 255, 0.25);
+    bottom: -80px;
+    right: -40px;
+}
+
+/* Container que centraliza todo o conteúdo */
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* ==========================================================================
+   EFEITO DE NEVE (Remete às paisagens da Suíça)
+   ========================================================================== */
+.neve-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floco-neve {
+    position: absolute;
+    top: -10px;
+    background-color: var(--branco-puro);
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: cair linear infinite;
+}
+
+@keyframes cair {
+    to {
+        transform: translateY(105vh) translateX(20px);
+    }
+}
+
+/* ==========================================================================
+   ESTILIZAÇÃO DOS CARDS (Efeito Clean e Confortável)
+   ========================================================================== */
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 24px;
+    padding: 42px;
+    margin-bottom: 32px;
+    box-shadow: 0 18px 45px rgba(7, 26, 58, 0.18);
+    transform: translateY(20px);
+    opacity: 0;
+    animation: surgimentoCard 1s ease forwards;
+}
+
+@keyframes surgimentoCard {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Atraso na animação para os cards aparecerem um depois do outro */
+.intro { animation-delay: 0.2s; text-align: center; }
+.galeria { animation-delay: 0.5s; }
+.motivacao { animation-delay: 0.8s; }
+
+/* ==========================================================================
+   SEÇÃO 1: INTRODUÇÃO (Foco na Isa e Gatinhos)
+   ========================================================================== */
+.titulo-principal {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.6rem;
+    color: var(--azul-escuro);
+    margin-bottom: 18px;
+    text-shadow: 0 2px 10px rgba(30, 60, 114, 0.12);
+}
+
+.subtitulo {
+    font-size: 1.16rem;
+    color: #4e5c6b;
+    line-height: 1.9;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.gatinho-animado {
+    margin-top: 28px;
+    background: linear-gradient(90deg, rgba(42, 82, 152, 0.08), rgba(255, 255, 255, 0.8));
+    padding: 16px 20px;
+    border-radius: 16px;
+    display: inline-block;
+    border-left: 5px solid var(--azul-principal);
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* ==========================================================================
+   SEÇÃO 2: GALERIA DE FOTOS (Interativa e Elegante)
+   ========================================================================== */
+.galeria h2, .motivacao h2 {
+    font-size: 1.75rem;
+    color: var(--azul-escuro);
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.instrucao {
+    font-size: 0.95rem;
+    color: #6f7c8b;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.grid-fotos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.foto-box {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 220px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border: 4px solid var(--branco-puro);
+}
+
+.foto-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+/* Efeito Hover nas Fotos */
+.foto-box:hover {
+    transform: scale(1.03) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(42, 82, 152, 0.2);
+}
+
+.foto-box:hover img {
+    transform: scale(1.1);
+}
+
+/* Legenda que aparece ao passar o mouse */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(30, 60, 114, 0.9), rgba(42, 82, 152, 0.4));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    padding: 15px;
+    text-align: center;
+}
+
+.foto-box:hover .overlay {
+    opacity: 1;
+}
+
+.overlay span {
+    color: var(--branco-puro);
+    font-size: 1.1rem;
+    font-weight: 600;
+    transform: translateY(20px);
+    transition: transform 0.4s ease;
+}
+
+.foto-box:hover .overlay span {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   SEÇÃO 3: MOTIVAÇÃO (Calmaria e Frase de Apoio)
+   ========================================================================== */
+.texto-profundo {
+    line-height: 1.95;
+    color: #45515f;
+    font-size: 1.08rem;
+    text-align: justify;
+    margin-bottom: 22px;
+}
+
+.frase-chave {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--azul-principal);
+    text-align: center;
+    display: block;
+    margin: 24px 0;
+    padding: 14px 10px;
+    border-top: 1px dashed var(--azul-suave);
+    border-bottom: 1px dashed var(--azul-suave);
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   BOTÃO INTERATIVO E MENSAGEM SECRETA
+   ========================================================================== */
+.wrapper-botao {
+    text-align: center;
+    margin: 42px 0;
+}
+
+.btn-principal {
+    background: linear-gradient(45deg, var(--azul-escuro), var(--azul-principal));
+    color: var(--branco-puro);
+    border: none;
+    padding: 16px 44px;
+    font-size: 1.14rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(42, 82, 152, 0.35);
+    transition: all 0.3s ease;
+}
+
+.btn-principal:hover {
+    transform: scale(1.06);
+    box-shadow: 0 10px 30px rgba(42, 82, 152, 0.5);
+    background: linear-gradient(45deg, var(--azul-principal), var(--azul-escuro));
+}
+
+/* Classes para controlar a exibição via JS */
+.oculto {
+    display: none;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.5s ease;
+}
+
+.card.mostrar {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+    animation: popup 0.5s ease forwards;
+    background: linear-gradient(135deg, var(--branco-puro) 0%, var(--azul-claro) 100%);
+    border: 2px solid var(--azul-principal);
+    text-align: center;
+}
+
+.card.mostrar h3 {
+    color: var(--azul-escuro);
+    margin-bottom: 10px;
+}
+
+@keyframes popup {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* RESPONSIVIDADE PARA CELULAR */
+@media (max-width: 600px) {
+    .grid-fotos {
+        grid-template-columns: 1fr;
+    }
+    .foto-box {
+        height: 250px;
+    }
+    .titulo-principal {
+        font-size: 2.5rem;
+    }
+    .card {
+        padding: 28px 22px;
+    }
+}
